@@ -22,7 +22,7 @@ export function AboutPage() {
             <p className="font-serif text-foreground/90 leading-relaxed">
               I am Datri Saranya Saladi, a Computer Science and Engineering student 
               specializing in Artificial Intelligence and Machine Learning at VITAP University. 
-              Currently maintaining a CGPA of 9.29, I focus on building practical solutions 
+              Currently maintaining a CGPA of 9.25, I focus on building practical solutions 
               that bridge theoretical knowledge with real-world applications.
             </p>
           </section>
@@ -38,7 +38,7 @@ export function AboutPage() {
                   <p className="font-sans text-sm text-muted-foreground">VITAP University</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-sm text-primary">9.29 CGPA</p>
+                  <p className="font-mono text-sm text-primary">9.25 CGPA</p>
                   <p className="font-mono text-xs text-muted-foreground">2024 – Present</p>
                 </div>
               </div>
