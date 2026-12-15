@@ -30,8 +30,8 @@ const contactLinks: ContactLink[] = [
   {
     icon: Github,
     label: "GitHub",
-    value: "munni036",
-    href: "https://github.com/munni036",
+    value: "datrisaladi",
+    href: "https://github.com/datrisaladi",
   },
 ];
 
