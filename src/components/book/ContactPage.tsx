@@ -24,8 +24,8 @@ const contactLinks: ContactLink[] = [
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "datri-saranya-saladi",
-    href: "https://linkedin.com/in/datri-saranya-saladi-1552a3371",
+    value: "datri",
+    href: "https://linkedin.com/in/datri/",
   },
   {
     icon: Github,
