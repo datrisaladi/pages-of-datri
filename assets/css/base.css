@@ -1,45 +1,41 @@
 /* ==========================================================================
-   Datri — shared design tokens, background and "liquid glass" material.
+   Datri — shared design tokens and the "liquid glass" material.
    Used by both the portfolio (index.html) and the resume (resume/).
    ========================================================================== */
 
 :root {
   color-scheme: light;
-  --bg: #eef1f7;
-  --text: #0b0d12;
-  --muted: #474d5b;
-  --faint: #6b7180;
-  --accent: #0a5fe8;
-  --accent-ink: #ffffff;
-  --ring: #0a5fe8;
+  --bg: #f8f7f4;
+  --bg-soft: #f1efea;
+  --text: #17171a;
+  --muted: #5d5d66;
+  --faint: #7a7a83;
+  --line: rgba(23, 23, 26, 0.09);
+  --accent: #2b59d9;
+  --ring: #2b59d9;
 
-  /* glass material */
-  --glass: rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.78);
-  --glass-line: rgba(255, 255, 255, 0.9);
-  --glass-edge: rgba(15, 20, 35, 0.08);
+  /* liquid glass */
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-lo: rgba(255, 255, 255, 0.45);
+  --glass-inner: rgba(255, 255, 255, 0.55);
+  --glass-shade: rgba(20, 20, 30, 0.06);
   --glass-shadow:
-    0 1px 1px rgba(15, 20, 35, 0.04),
-    0 8px 24px -6px rgba(15, 20, 35, 0.12),
-    0 30px 60px -30px rgba(15, 20, 35, 0.25);
-  --specular: rgba(255, 255, 255, 0.75);
-  --chip: rgba(255, 255, 255, 0.55);
-  --chip-line: rgba(15, 20, 35, 0.08);
+    0 1px 2px rgba(20, 20, 30, 0.06),
+    0 8px 24px -6px rgba(20, 20, 30, 0.14),
+    0 24px 48px -24px rgba(20, 20, 30, 0.18);
+  --specular: rgba(255, 255, 255, 0.9);
+  --chip: rgba(255, 255, 255, 0.6);
+  --chip-line: rgba(23, 23, 26, 0.08);
 
-  /* background orbs */
-  --orb-1: #7cc0ff;
-  --orb-2: #b8a2ff;
-  --orb-3: #ffc3a3;
-  --orb-4: #8fe0c8;
-  --orb-alpha: 0.75;
-
-  --radius-xl: 32px;
-  --radius-lg: 24px;
-  --radius-md: 16px;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
   --radius-pill: 999px;
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font: "Inter var", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter,
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
@@ -50,31 +46,28 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #06070b;
-  --text: #f3f5f9;
-  --muted: #b2b8c6;
-  --faint: #8e95a5;
-  --accent: #6aa8ff;
-  --accent-ink: #04122b;
-  --ring: #8ab9ff;
+  --bg: #0d0d0f;
+  --bg-soft: #151518;
+  --text: #ededf0;
+  --muted: #a6a6b0;
+  --faint: #8a8a94;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #8cb0ff;
+  --ring: #8cb0ff;
 
-  --glass: rgba(30, 33, 44, 0.5);
-  --glass-strong: rgba(30, 33, 44, 0.74);
-  --glass-line: rgba(255, 255, 255, 0.22);
-  --glass-edge: rgba(255, 255, 255, 0.06);
+  --glass: rgba(40, 40, 46, 0.38);
+  --glass-strong: rgba(30, 30, 35, 0.9);
+  --glass-hi: rgba(255, 255, 255, 0.32);
+  --glass-lo: rgba(255, 255, 255, 0.1);
+  --glass-inner: rgba(255, 255, 255, 0.07);
+  --glass-shade: rgba(0, 0, 0, 0.35);
   --glass-shadow:
-    0 1px 1px rgba(0, 0, 0, 0.3),
-    0 10px 30px -8px rgba(0, 0, 0, 0.55),
-    0 40px 80px -40px rgba(0, 0, 0, 0.7);
-  --specular: rgba(255, 255, 255, 0.22);
-  --chip: rgba(255, 255, 255, 0.07);
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 30px -8px rgba(0, 0, 0, 0.6),
+    0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  --specular: rgba(255, 255, 255, 0.28);
+  --chip: rgba(255, 255, 255, 0.06);
   --chip-line: rgba(255, 255, 255, 0.1);
-
-  --orb-1: #2a5bff;
-  --orb-2: #7b3dff;
-  --orb-3: #ff6b3d;
-  --orb-4: #00b39b;
-  --orb-alpha: 0.42;
 }
 
 *,
@@ -94,8 +87,8 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -120,11 +113,11 @@ button {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   border-radius: 10px;
 }
@@ -160,81 +153,13 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Ambient background: soft colour fields the glass can refract.
-   -------------------------------------------------------------------------- */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ambient::after {
-  /* faint grid gives the blur something crisp to bend */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
-}
-.orb {
-  position: absolute;
-  width: 46vmax;
-  height: 46vmax;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: var(--orb-alpha);
-  will-change: transform;
-  animation: drift 26s var(--ease) infinite alternate;
-}
-.orb--1 {
-  background: var(--orb-1);
-  top: -16vmax;
-  left: -10vmax;
-}
-.orb--2 {
-  background: var(--orb-2);
-  top: 10vh;
-  right: -18vmax;
-  animation-duration: 32s;
-  animation-delay: -6s;
-}
-.orb--3 {
-  background: var(--orb-3);
-  bottom: -22vmax;
-  left: 18vw;
-  animation-duration: 36s;
-  animation-delay: -12s;
-}
-.orb--4 {
-  background: var(--orb-4);
-  bottom: 8vh;
-  left: -16vmax;
-  width: 30vmax;
-  height: 30vmax;
-  animation-duration: 30s;
-  animation-delay: -3s;
-}
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6vw, 4vh, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4vw, 8vh, 0) scale(0.95);
-  }
-}
+   The liquid glass material.
 
-/* --------------------------------------------------------------------------
-   The glass material.
-   .glass            translucent panel with blur, rim light and a specular
-                     highlight that follows the pointer (--mx / --my set by JS)
+   .glass   a translucent, slightly brightened panel. Its edge is lit from the
+            top-left (rim light), shaded bottom-right, and has a soft inner
+            glow. A specular spot follows the pointer (--mx / --my, set by JS).
+            In Chromium, JS also adds a per-element SVG displacement filter so
+            whatever passes underneath is bent at the edges like real glass.
    -------------------------------------------------------------------------- */
 .glass {
   --mx: 30%;
@@ -242,15 +167,17 @@ button {
   position: relative;
   isolation: isolate;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
   border-radius: var(--radius-lg);
   box-shadow:
     var(--glass-shadow),
-    inset 0 1px 0 var(--glass-line),
-    inset 0 -1px 0 var(--glass-edge);
+    inset 1px 1px 0 -0.5px var(--glass-hi),
+    inset -1px -1px 0 -0.5px var(--glass-lo),
+    inset 0 0 14px var(--glass-inner),
+    inset 0 -8px 16px -12px var(--glass-shade);
 }
-/* rim light: a gradient border drawn with a mask */
+/* rim light: a thin gradient border drawn with a mask */
 .glass::before {
   content: "";
   position: absolute;
@@ -259,11 +186,11 @@ button {
   padding: 1px;
   border-radius: inherit;
   background: linear-gradient(
-    140deg,
-    var(--glass-line) 0%,
-    transparent 32%,
-    transparent 64%,
-    color-mix(in srgb, var(--glass-line) 70%, transparent) 100%
+    135deg,
+    var(--glass-hi) 0%,
+    transparent 30%,
+    transparent 70%,
+    var(--glass-lo) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -282,82 +209,81 @@ button {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx) var(--my),
-    var(--specular),
-    transparent 45%
-  );
-  opacity: 0.55;
+  background: radial-gradient(260px circle at var(--mx) var(--my), var(--specular), transparent 55%);
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
   transition: opacity 0.4s var(--ease);
   pointer-events: none;
 }
 .glass:hover::after {
-  opacity: 1;
-}
-
-/* Chromium can bend the backdrop through an SVG displacement filter.
-   The class is added by JS only where that is supported. */
-.refract .glass--refract {
-  backdrop-filter: url(#liquid-refract) blur(14px) saturate(180%);
+  opacity: 0.9;
 }
 
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  min-height: 46px;
-  padding: 0 1.25em;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 42px;
+  padding: 0 1.1em;
   border: 0;
   border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.97rem;
-  letter-spacing: -0.01em;
+  font-weight: 550;
+  font-size: 0.93rem;
   text-decoration: none;
   cursor: pointer;
   transition:
     transform 0.35s var(--spring),
-    background-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+    background-color 0.3s var(--ease);
 }
 .btn:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-1px) scale(1.03);
 }
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 .btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   flex: none;
 }
 .btn--primary {
   background: var(--text);
   color: var(--bg);
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--text) 55%, transparent);
 }
-.btn--glass {
-  border-radius: var(--radius-pill);
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+}
+.btn--ghost:hover {
+  background: var(--chip);
 }
 
 .icon-btn {
+  position: relative;
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 50%;
   background: transparent;
+  color: var(--muted);
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.25s var(--ease), transform 0.35s var(--spring);
+  transition: color 0.25s var(--ease), transform 0.35s var(--spring);
 }
 .icon-btn:hover {
-  background: var(--chip);
-  transform: rotate(-12deg) scale(1.05);
+  color: var(--text);
+  transform: scale(1.08);
+}
+.icon-btn:active {
+  transform: scale(0.92);
 }
 .icon-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 .theme-icon--sun {
   display: none;
@@ -373,11 +299,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--chip);
   border: 1px solid var(--chip-line);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -398,36 +324,26 @@ button {
   html {
     scroll-behavior: auto;
   }
-  .orb {
-    animation: none;
-  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass {
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  :root {
-    --glass-strong: #ffffff;
-  }
-  :root[data-theme="dark"] {
-    --glass-strong: #181b24;
-  }
-  .orb {
-    display: none;
+    background: var(--glass-strong) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --muted: #2b2f38;
-    --glass: rgba(255, 255, 255, 0.88);
+    --muted: #2f2f36;
+    --faint: #45454d;
+    --glass: rgba(255, 255, 255, 0.9);
   }
   :root[data-theme="dark"] {
-    --muted: #d5d9e2;
-    --glass: rgba(20, 22, 30, 0.9);
+    --muted: #d4d4da;
+    --faint: #bdbdc5;
+    --glass: rgba(20, 20, 24, 0.92);
   }
 }
 

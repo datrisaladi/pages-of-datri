@@ -9,8 +9,8 @@
       content="Resume of Datri Saranya Saladi: B.Tech CSE (AI/ML) at VIT-AP University. Agentic AI, computer vision and systems projects, certifications and achievements."
     />
     <meta name="author" content="Datri Saranya Saladi" />
-    <meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#06070b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="Resume · Datri Saranya Saladi" />
     <meta property="og:url" content="https://datri.dev/resume/" />
     <link rel="canonical" href="https://datri.dev/resume/" />
@@ -27,6 +27,7 @@
     </script>
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/resume.css" />
+    <script src="../assets/js/liquid.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
     <script src="../assets/js/resume.js" defer></script>
   </head>
@@ -42,13 +43,8 @@
       <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3" /><path d="M7 14h10v7H7z" /></symbol>
     </svg>
 
-    <div class="ambient" aria-hidden="true">
-      <div class="orb orb--1"></div>
-      <div class="orb orb--2"></div>
-      <div class="orb orb--3"></div>
-    </div>
 
-    <nav class="toolbar glass" aria-label="Resume actions">
+    <nav class="toolbar glass" data-liquid aria-label="Resume actions">
       <div class="toolbar__group">
         <a class="btn btn--ghost" href="../">
           <svg aria-hidden="true"><use href="#i-left" /></svg><span>Portfolio</span>

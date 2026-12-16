@@ -41,14 +41,26 @@
   font-size: 15px;
   line-height: 1.5;
 }
-:root:not([data-theme="dark"]) .sheet {
-  --glass: rgba(255, 255, 255, 0.82);
+/* the resume itself is paper, not glass: calm and easy to read */
+.sheet.glass {
+  background: var(--bg-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 20px 40px -24px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--line);
+}
+:root:not([data-theme="dark"]) .sheet.glass {
+  background: #fff;
+}
+.sheet.glass::before,
+.sheet.glass::after {
+  display: none;
 }
 
 .cv-head {
   padding-bottom: 18px;
   margin-bottom: 6px;
-  border-bottom: 1px solid var(--chip-line);
+  border-bottom: 1px solid var(--line);
   text-align: center;
 }
 .cv-head h1 {
@@ -267,6 +279,7 @@
     font-size: 10pt;
     line-height: 1.34;
     background: none !important;
+    border: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;

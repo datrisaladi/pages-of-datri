@@ -1,9 +1,11 @@
 # datri.dev, version 2
 
-A redesign of my personal portfolio, inspired by Apple's **Liquid Glass** look: translucent frosted panels, rim
-highlights, a specular glow that follows the pointer, soft colour fields behind the glass, and calm motion.
+A redesign of my personal portfolio: a calm, single-column page with Apple-style **Liquid Glass** details. Glass pieces
+(the floating dock, the lens on the banner, the project icons) really bend what is behind them at their edges, with a
+little colour fringing, plus rim light and a glow that follows the pointer.
 
-- **Home** (`index.html`): hero, about, projects (with filters), skills, journey and contact.
+- **Home** (`index.html`): illustrated banner with a draggable glass lens, intro, experience (click to expand), a
+  sideways project carousel, an agentic-AI lab list, education and milestones, toolbox, and a footer with a live clock.
 - **Resume** (`resume/index.html`, served at `/resume/`): a clean, printable resume with a **Download PDF** button and a
   **Print** button.
 
@@ -11,20 +13,23 @@ highlights, a specular glow that follows the pointer, soft colour fields behind 
 
 - **No build step.** What is in this folder is exactly what GitHub Pages serves, so there is nothing to install and nothing
   to break.
-- **Fast.** No framework, no web fonts (it uses the system font: SF Pro on Apple devices, Segoe UI on Windows) and under 8 KB
+- **Fast.** No framework, no web fonts (it uses the system font: SF Pro on Apple devices, Segoe UI on Windows) and about 15 KB
   of JavaScript.
-- **Works without JavaScript.** JavaScript only adds extras: theme switch, scroll reveal, project filters, the pointer
-  highlight and "copy email".
+- **Works without JavaScript.** JavaScript only adds extras: theme switch, glass refraction, scroll reveal, the dock
+  highlight, the lens, carousel buttons, the clock and "copy email".
 
 ## Accessibility and preferences
 
 - Light and dark themes. It follows the system setting until you pick one with the moon / sun button.
-- `prefers-reduced-motion`: animations and the moving glow are turned off.
+- `prefers-reduced-motion`: animations, the drifting lens and the moving glow are turned off. The banner also has its
+  own pause button.
 - `prefers-reduced-transparency`: glass panels become solid.
 - `prefers-contrast: more`: stronger text and panel colours.
-- Keyboard: a "skip to content" link, visible focus rings, and the mobile menu closes with `Esc`.
-- The glass refraction effect (an SVG displacement filter) is only switched on in Chromium browsers, which support it.
-  Other browsers get the normal frosted glass.
+- Keyboard: a "skip to content" link, visible focus rings, the lens moves with the arrow keys, and the project carousel
+  scrolls with the arrow keys once focused.
+- The refraction (`assets/js/liquid.js`) draws a displacement map shaped like each glass element and uses it as an SVG
+  filter inside `backdrop-filter`. Only Chromium browsers (Chrome, Edge, Brave, Opera) support that, so Safari and
+  Firefox get the normal frosted glass.
 
 ## Folder layout
 
@@ -36,9 +41,10 @@ datri-portfolio-v2/
 │   └── Datri_Saranya_Saladi_Resume.pdf   # made from the page by tools/build-resume-pdf.ps1
 ├── assets/
 │   ├── css/base.css               # colours, glass material, buttons, accessibility rules
-│   ├── css/site.css               # home page layout
+│   ├── css/site.css               # home page layout and the banner scene
 │   ├── css/resume.css             # resume layout + print (A4) styles
-│   ├── js/main.js                 # theme, reveal, nav, filters, copy email
+│   ├── js/liquid.js               # liquid-glass refraction filters
+│   ├── js/main.js                 # theme, reveal, dock, lens, carousel, clock, copy email
 │   ├── js/resume.js               # print button
 │   └── img/favicon.svg
 ├── tools/build-resume-pdf.ps1     # rebuilds the resume PDF with Edge/Chrome
