@@ -57,6 +57,7 @@ datri-portfolio-v2/
 ├── 404.html
 ├── robots.txt
 ├── sitemap.xml
+├── vercel.json                    # Vercel: static site, no build step
 └── .nojekyll                      # tells GitHub Pages to serve files as they are
 ```
 
@@ -78,7 +79,18 @@ After editing `resume/index.html`, rebuild the PDF so the download matches the p
 powershell -ExecutionPolicy Bypass -File tools\build-resume-pdf.ps1
 ```
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
+
+The repository holds a `vercel.json` that tells Vercel this is a plain static site: no install, no build, serve the
+folder as it is. That overrides any older framework settings (for example Vite) on the Vercel project.
+
+1. In Vercel, import the repository (or keep the existing project connected to it).
+2. Every pushed branch gets its own preview link. The branch set as **Production Branch** (normally `main`) is what
+   the custom domain (datri.dev) shows.
+3. `resume.pdf` opens in the browser (not as a forced download) and is never cached stale, so after you push a new
+   resume the same link shows it straight away.
+
+## Deploy to GitHub Pages (alternative)
 
 1. Create a new GitHub repository (for example `datri.dev` or reuse `pages-of-datri`) and push this folder to its `main`
    branch.
