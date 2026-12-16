@@ -753,8 +753,8 @@ main {
   transform: translate(-50%, 0);
 }
 
-/* ---------- Reveal on scroll (only when JS is running) ---------- */
-.js .reveal {
+/* ---------- Reveal on scroll (only once main.js has started it) ---------- */
+.reveal-ready .reveal {
   opacity: 0;
   filter: blur(6px);
   transform: translateY(10px);
@@ -763,7 +763,7 @@ main {
     filter 0.7s var(--ease),
     transform 0.7s var(--ease);
 }
-.js .reveal.is-in {
+.reveal-ready .reveal.is-in {
   opacity: 1;
   filter: none;
   transform: none;
@@ -845,7 +845,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal {
+  .reveal-ready .reveal {
     filter: none;
     transform: none;
   }

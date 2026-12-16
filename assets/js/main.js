@@ -67,9 +67,13 @@
     );
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll ----------
+     Content is visible by default. Only once this script is running does it
+     add .reveal-ready, which lets sections fade in as they scroll into view.
+     If the script never loads, nothing stays hidden. */
   var revealables = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    root.classList.add("reveal-ready");
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
