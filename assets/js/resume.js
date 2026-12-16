@@ -1,6 +1,7 @@
 /* Resume page: print button, and "Copy link" for the shareable PDF.
    The PDF at the site root (/resume.pdf) is the original resume, copied as-is,
-   so the link to share is simply datri.dev/resume.pdf. */
+   so the link to share is simply <your-domain>/resume.pdf.
+   tools/update-resume.ps1 swaps in a newer one. */
 (function () {
   "use strict";
 

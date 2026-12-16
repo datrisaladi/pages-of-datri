@@ -8,8 +8,10 @@ little colour fringing, plus rim light and a glow that follows the pointer.
   sideways project carousel, an agentic-AI lab list, education and milestones, toolbox, and a footer with a live clock.
 - **Resume** (`resume/index.html`, served at `/resume/`): a clean, printable resume with **Print**, **Copy link** and
   **Download PDF** buttons.
-- **Shareable PDF** (`resume.pdf`, served at `/resume.pdf`): my original resume, copied as-is. This is the link to send
-  people: `https://datri.dev/resume.pdf`. To update it, replace this one file with the new PDF (keep the name).
+- **Shareable PDF** (`resume.pdf`, served at `/resume.pdf`): my original resume, copied as-is. The link to send people is
+  `<your-domain>/resume.pdf` (for example `https://datri.dev/resume.pdf`); all links to it are relative, so it works on
+  any domain. To put in a newer resume, run `.\tools\update-resume.ps1`: it copies the newest PDF from `..\my_resume`
+  (or the file you pass with `-Path`), then commit and push.
 
 ## Why plain HTML, CSS and JavaScript
 
@@ -51,6 +53,7 @@ datri-portfolio-v2/
 │   ├── js/resume.js               # print button
 │   └── img/favicon.svg
 ├── tools/build-resume-pdf.ps1     # rebuilds the resume PDF with Edge/Chrome
+├── tools/update-resume.ps1        # copies your latest resume PDF to resume.pdf
 ├── 404.html
 ├── robots.txt
 ├── sitemap.xml
