@@ -6,8 +6,10 @@ little colour fringing, plus rim light and a glow that follows the pointer.
 
 - **Home** (`index.html`): illustrated banner with a draggable glass lens, intro, experience (click to expand), a
   sideways project carousel, an agentic-AI lab list, education and milestones, toolbox, and a footer with a live clock.
-- **Resume** (`resume/index.html`, served at `/resume/`): a clean, printable resume with a **Download PDF** button and a
-  **Print** button.
+- **Resume** (`resume/index.html`, served at `/resume/`): a clean, printable resume with **Print**, **Copy link** and
+  **Download PDF** buttons.
+- **Shareable PDF** (`resume.pdf`, served at `/resume.pdf`): my original resume, copied as-is. This is the link to send
+  people: `https://datri.dev/resume.pdf`. To update it, replace this one file with the new PDF (keep the name).
 
 ## Why plain HTML, CSS and JavaScript
 
@@ -36,9 +38,10 @@ little colour fringing, plus rim light and a glow that follows the pointer.
 ```text
 datri-portfolio-v2/
 ├── index.html                     # home page
+├── resume.pdf                     # original resume, shared as datri.dev/resume.pdf
 ├── resume/
 │   ├── index.html                 # /resume/ page
-│   └── Datri_Saranya_Saladi_Resume.pdf   # made from the page by tools/build-resume-pdf.ps1
+│   └── Datri_Saranya_Saladi_Resume.pdf   # print of the web page, made by tools/build-resume-pdf.ps1
 ├── assets/
 │   ├── css/base.css               # colours, glass material, buttons, accessibility rules
 │   ├── css/site.css               # home page layout and the banner scene

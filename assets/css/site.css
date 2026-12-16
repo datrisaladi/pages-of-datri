@@ -37,6 +37,13 @@
   --bird: transparent;
 }
 
+/* Full-bleed pieces (banner, carousel) must never cause sideways scrolling.
+   This is clipped on a wrapper, not on html/body: on those it would be passed
+   to the window and can stop the page from scrolling to the navbar links. */
+.page {
+  overflow-x: clip;
+}
+
 .col {
   width: min(640px, 100% - 40px);
   margin-inline: auto;
@@ -55,11 +62,62 @@
   border-radius: var(--radius-pill);
   transform: translateX(-50%);
 }
-.dock .icon-btn {
-  z-index: 1;
+.dock__item {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.35s var(--ease),
+    transform 0.35s var(--spring);
 }
-.dock .icon-btn[aria-current="true"] {
+.dock__item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.dock__item:hover {
   color: var(--text);
+  background: var(--chip);
+}
+.dock__item:active {
+  transform: scale(0.95);
+}
+/* the current section becomes a small glass droplet */
+.dock__item[aria-current="true"] {
+  color: var(--text);
+  background: var(--glass-strong);
+  box-shadow:
+    inset 1px 1px 0 -0.5px var(--glass-hi),
+    inset 0 0 8px var(--glass-inner),
+    0 2px 8px -2px rgba(0, 0, 0, 0.18);
+}
+:root[data-theme="dark"] .dock__item[aria-current="true"] {
+  background: rgba(255, 255, 255, 0.12);
+}
+.dock__label {
+  margin-left: 7px;
+  overflow: hidden;
+  transition:
+    max-width 0.45s var(--ease),
+    margin 0.45s var(--ease),
+    opacity 0.3s var(--ease);
+}
+/* "Resume" opens a separate page, so it carries a small out-arrow */
+.dock__out {
+  width: 12px !important;
+  height: 12px !important;
+  margin-left: 3px;
+  opacity: 0.6;
 }
 .dock__sep {
   width: 1px;
@@ -67,29 +125,7 @@
   margin: 0 4px;
   background: var(--line);
 }
-/* a small glass droplet that slides to the hovered or current icon */
-.dock__blob {
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-strong);
-  box-shadow:
-    inset 1px 1px 0 -0.5px var(--glass-hi),
-    inset 0 0 8px var(--glass-inner),
-    0 2px 8px -2px rgba(0, 0, 0, 0.18);
-  transform: translateX(var(--blob-x, 5px)) scaleX(var(--blob-s, 1));
-  opacity: var(--blob-o, 0);
-  transition:
-    transform 0.55s var(--spring),
-    opacity 0.3s var(--ease);
-  pointer-events: none;
-}
-:root[data-theme="dark"] .dock__blob {
-  background: rgba(255, 255, 255, 0.1);
-}
+/* theme button keeps a hover tooltip */
 .tip {
   position: absolute;
   top: calc(100% + 10px);
@@ -780,8 +816,27 @@ main {
   .dock {
     top: 12px;
   }
-  .dock .icon-btn,
-  .dock__blob {
+  .dock {
+    gap: 0;
+  }
+  .dock__item {
+    height: 38px;
+    padding: 0 10px;
+  }
+  .dock__label {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+  .dock__item[aria-current="true"] .dock__label {
+    max-width: 110px;
+    margin-left: 6px;
+    opacity: 1;
+  }
+  .dock__out {
+    display: none;
+  }
+  .dock .icon-btn {
     width: 38px;
     height: 38px;
   }

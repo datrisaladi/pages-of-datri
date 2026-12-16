@@ -73,13 +73,12 @@
     <!-- ============ Floating liquid-glass dock ============ -->
     <header>
       <nav class="dock glass" data-liquid aria-label="Main">
-        <span class="dock__blob" aria-hidden="true"></span>
-        <a class="icon-btn" href="#top" data-spy="top" aria-label="Home"><svg aria-hidden="true"><use href="#i-home" /></svg><span class="tip">Home</span></a>
-        <a class="icon-btn" href="#experience" data-spy="experience" aria-label="Experience"><svg aria-hidden="true"><use href="#i-case" /></svg><span class="tip">Experience</span></a>
-        <a class="icon-btn" href="#work" data-spy="work" aria-label="Projects"><svg aria-hidden="true"><use href="#i-grid" /></svg><span class="tip">Projects</span></a>
-        <a class="icon-btn" href="#journey" data-spy="journey" aria-label="Education and milestones"><svg aria-hidden="true"><use href="#i-cap" /></svg><span class="tip">Journey</span></a>
-        <a class="icon-btn" href="resume/" aria-label="Resume"><svg aria-hidden="true"><use href="#i-doc" /></svg><span class="tip">Resume</span></a>
+        <a class="dock__item" href="#top" data-spy="top" aria-current="true"><svg aria-hidden="true"><use href="#i-home" /></svg><span class="dock__label">Home</span></a>
+        <a class="dock__item" href="#experience" data-spy="experience"><svg aria-hidden="true"><use href="#i-case" /></svg><span class="dock__label">Experience</span></a>
+        <a class="dock__item" href="#work" data-spy="work"><svg aria-hidden="true"><use href="#i-grid" /></svg><span class="dock__label">Projects</span></a>
+        <a class="dock__item" href="#journey" data-spy="journey"><svg aria-hidden="true"><use href="#i-cap" /></svg><span class="dock__label">Journey</span></a>
         <span class="dock__sep" aria-hidden="true"></span>
+        <a class="dock__item dock__item--page" href="resume/" title="Opens the resume page"><svg aria-hidden="true"><use href="#i-doc" /></svg><span class="dock__label">Resume</span><svg class="dock__out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
           <svg class="theme-icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
           <svg class="theme-icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
@@ -88,6 +87,7 @@
       </nav>
     </header>
 
+    <div class="page">
     <main id="main" class="col">
       <!-- ============ HERO ============ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
@@ -430,9 +430,11 @@
         <a href="https://github.com/datrisaladi" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/datri/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="resume/">Resume</a>
+        <a href="resume.pdf">Resume (PDF)</a>
         <span class="clock" aria-label="Local time in India"><time data-clock>--:--:--</time> IST</span>
       </p>
     </footer>
+    </div>
 
     <div class="toast glass" role="status" aria-live="polite" data-toast></div>
   </body>

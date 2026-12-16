@@ -96,74 +96,86 @@
     });
   }
 
-  /* ---------- Dock: current section + sliding glass droplet ---------- */
+  /* ---------- Dock: highlight the section you are reading ----------
+     After a click, the highlight goes straight to the clicked item and stays
+     there until the scroll finishes, instead of flicking through every
+     section the page passes on the way. */
   var dock = document.querySelector(".dock");
   if (dock) {
-    var blob = dock.querySelector(".dock__blob");
-    var items = Array.prototype.slice.call(dock.querySelectorAll(".icon-btn"));
-    var spyLinks = items.filter(function (a) {
-      return a.dataset.spy;
+    var spyLinks = Array.prototype.slice.call(dock.querySelectorAll("[data-spy]"));
+    var spySections = spyLinks.map(function (a) {
+      return document.getElementById(a.dataset.spy);
     });
-    var current = spyLinks[0] || null;
+    var lockedUntilScrollEnds = false;
+    var unlockTimer = null;
 
-    function moveBlob(target, squish) {
-      if (!blob || !target) return;
-      dock.style.setProperty("--blob-x", target.offsetLeft + "px");
-      dock.style.setProperty("--blob-o", "1");
-      if (squish && !reduceMotion.matches) {
-        // stretch for a moment, like a droplet, then settle
-        dock.style.setProperty("--blob-s", "1.25");
-        setTimeout(function () {
-          dock.style.setProperty("--blob-s", "1");
-        }, 160);
-      }
-    }
-    items.forEach(function (item) {
-      item.addEventListener("pointerenter", function () {
-        moveBlob(item, true);
-      });
-      item.addEventListener("focus", function () {
-        moveBlob(item, true);
-      });
-    });
-    dock.addEventListener("pointerleave", function () {
-      moveBlob(current, true);
-    });
-    dock.addEventListener("focusout", function (e) {
-      if (!dock.contains(e.relatedTarget)) moveBlob(current, false);
-    });
-
-    if ("IntersectionObserver" in window) {
-      var sections = spyLinks
-        .map(function (a) {
-          return document.getElementById(a.dataset.spy);
-        })
-        .filter(Boolean);
-      var spy = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            spyLinks.forEach(function (a) {
-              var on = a.dataset.spy === entry.target.id;
-              if (on) {
-                a.setAttribute("aria-current", "true");
-                current = a;
-              } else {
-                a.removeAttribute("aria-current");
-              }
-            });
-            if (!dock.matches(":hover")) moveBlob(current, true);
-          });
-        },
-        { rootMargin: "-40% 0px -55% 0px" }
-      );
-      sections.forEach(function (s) {
-        spy.observe(s);
+    function setCurrent(id) {
+      spyLinks.forEach(function (a) {
+        if (a.dataset.spy === id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
     }
-    requestAnimationFrame(function () {
-      moveBlob(current, false);
+    function sectionInView() {
+      // at the very bottom, the last section wins even if it is short
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) return spyLinks[spyLinks.length - 1].dataset.spy;
+      var line = window.innerHeight * 0.35;
+      var id = spyLinks[0].dataset.spy;
+      spySections.forEach(function (sec, i) {
+        if (sec && sec.getBoundingClientRect().top <= line) id = spyLinks[i].dataset.spy;
+      });
+      return id;
+    }
+    function unlockSoon() {
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(function () {
+        lockedUntilScrollEnds = false;
+        setCurrent(sectionInView());
+      }, 180);
+    }
+
+    var spyRaf = null;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (lockedUntilScrollEnds) {
+          // browsers without "scrollend": unlock once scrolling pauses
+          if (!("onscrollend" in window)) unlockSoon();
+          return;
+        }
+        if (spyRaf) return;
+        spyRaf = requestAnimationFrame(function () {
+          spyRaf = null;
+          setCurrent(sectionInView());
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("scrollend", function () {
+      if (lockedUntilScrollEnds) unlockSoon();
     });
+
+    spyLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var id = a.dataset.spy;
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        setCurrent(id);
+        lockedUntilScrollEnds = true;
+        clearTimeout(unlockTimer);
+        var behavior = reduceMotion.matches ? "auto" : "smooth";
+        if (id === "top") window.scrollTo({ top: 0, behavior: behavior });
+        else target.scrollIntoView({ behavior: behavior, block: "start" });
+        history.replaceState(null, "", id === "top" ? location.pathname + location.search : "#" + id);
+        // safety net in case no scroll happens (already there)
+        unlockTimer = setTimeout(function () {
+          lockedUntilScrollEnds = false;
+        }, 1500);
+      });
+    });
+
+    setCurrent(sectionInView());
   }
 
   /* ---------- Banner: draggable lens that drifts until touched ---------- */
