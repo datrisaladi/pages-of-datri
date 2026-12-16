@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Datri Saranya Saladi · AI/ML, agentic systems &amp; computer vision</title>
+    <meta
+      name="description"
+      content="Datri Saranya Saladi is a B.Tech CSE (AI/ML) student at VIT-AP University building agentic AI systems, computer vision pipelines and real-time apps."
+    />
+    <meta name="author" content="Datri Saranya Saladi" />
+    <meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#06070b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Datri Saranya Saladi · AI/ML, agentic systems & computer vision" />
+    <meta
+      property="og:description"
+      content="Systems that see, think and talk. Projects in LangGraph, MCP, CrewAI, OpenCV and PyTorch."
+    />
+    <meta property="og:url" content="https://datri.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://datri.dev/" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+    <!-- Apply the saved or system theme before first paint (no flash). -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        d.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Liquid-glass refraction: slight displacement of what is behind the nav (Chromium only) -->
+        <filter id="liquid-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+          <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16" /></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></symbol>
+      <symbol id="g-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="18" r="2.2" /><circle cx="19" cy="18" r="2.2" /><path d="M11 7 6 16M13 7l5 9M7.2 18h9.6" /></symbol>
+      <symbol id="g-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l3-6h8M12 12l3 6h5M9 12h11" /><circle cx="4" cy="12" r="1.6" /></symbol>
+      <symbol id="g-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="g-plate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="7" width="19" height="10" rx="2.5" /><path d="M6 12h2M10 12h2M14 12h4" /></symbol>
+      <symbol id="g-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round" /></symbol>
+      <symbol id="g-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" stroke-linecap="round" /></symbol>
+      <symbol id="g-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3H5v-3a2 2 0 1 0 0-4z" /></symbol>
+    </svg>
+
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb--1"></div>
+      <div class="orb orb--2"></div>
+      <div class="orb orb--3"></div>
+      <div class="orb orb--4"></div>
+    </div>
+
+    <header>
+      <nav class="nav glass glass--refract" aria-label="Main">
+        <a class="nav__brand" href="#top" aria-label="Datri, back to top">
+          <img class="nav__mark" src="assets/img/favicon.svg" alt="" width="34" height="34" />
+          <span>Datri</span>
+        </a>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+            <svg class="theme-icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
+            <svg class="theme-icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          </button>
+          <a class="btn btn--primary nav__resume" href="resume/">
+            <svg aria-hidden="true"><use href="#i-doc" /></svg><span>Resume</span>
+          </a>
+          <button class="icon-btn nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+            <svg aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="wrap hero" id="top" aria-labelledby="hero-title">
+        <div>
+          <p class="status glass reveal">
+            <span class="status__dot" aria-hidden="true"></span>
+            Open to internships in AI/ML, agentic systems &amp; computer vision
+          </p>
+          <h1 class="hero__title reveal" id="hero-title" style="--d: 80ms">
+            Hi, I'm <span class="grad">Datri.</span>
+          </h1>
+          <p class="hero__sub reveal" style="--d: 160ms">
+            I build systems that <strong>see</strong>, <strong>think</strong> and <strong>talk</strong>: computer
+            vision for safety, multi-agent AI on local models, and real-time networked apps.
+          </p>
+          <div class="hero__cta reveal" style="--d: 240ms">
+            <a class="btn btn--primary" href="#work">
+              See my work <svg aria-hidden="true"><use href="#i-right" /></svg>
+            </a>
+            <a class="btn btn--glass glass" href="resume/">
+              <svg aria-hidden="true"><use href="#i-doc" /></svg> Resume
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__stack" aria-label="Highlights">
+          <div class="stat glass reveal" style="--d: 200ms">
+            <span class="stat__value">9.21</span>
+            <span class="stat__label"><b>CGPA</b>B.Tech CSE (AI/ML), VIT-AP University</span>
+          </div>
+          <div class="stat glass reveal" style="--d: 300ms">
+            <span class="stat__value">Top 3K</span>
+            <span class="stat__label"><b>Amaravati Quantum Valley</b>Phase II, out of 63,000+ students</span>
+          </div>
+          <div class="stat glass reveal" style="--d: 400ms">
+            <span class="stat__value">Finalist</span>
+            <span class="stat__label"><b>DUMB-A-THON 2.0</b>VIT-AP hackathon, with Rage CAPTCHA</span>
+          </div>
+          <div class="terminal glass reveal" style="--d: 500ms" aria-hidden="true">
+            <div class="terminal__bar"><span></span><span></span><span></span></div>
+            <p><span class="k">datri</span> = Agent(</p>
+            <p>  focus=[<span class="s">"agentic AI"</span>, <span class="s">"computer vision"</span>],</p>
+            <p>  tools=[<span class="s">"LangGraph"</span>, <span class="s">"MCP"</span>, <span class="s">"OpenCV"</span>],</p>
+            <p>  learning=<span class="s">"quantum algorithms"</span>,</p>
+            <p>)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="wrap section" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">About</p>
+        <h2 class="section__title reveal" id="about-title">Curious about how machines perceive and decide.</h2>
+
+        <div class="bento">
+          <article class="tile tile--intro glass reveal">
+            <p>
+              I'm a Computer Science undergrad specialising in AI/ML at VIT-AP University. I like turning ideas into
+              working systems, especially ones that automate slow manual work or pull meaning out of images and video.
+            </p>
+            <p>
+              Most of my recent work is in agentic AI: multi-agent assistants built with LangGraph, LangChain, CrewAI and
+              the Model Context Protocol, usually running on local models through Ollama, with a human approving the
+              risky steps. Alongside that I work on real-time computer vision for driver safety and surveillance, and
+              I'm learning quantum algorithms through the Amaravati Quantum Valley programme.
+            </p>
+            <div class="see-think-talk">
+              <div class="mode"><b>See</b><span>Computer vision: fatigue detection, ANPR, anomaly detection</span></div>
+              <div class="mode"><b>Think</b><span>Agentic AI: LangGraph, MCP, CrewAI, RAG</span></div>
+              <div class="mode"><b>Talk</b><span>Real-time apps: sockets, threads, the web</span></div>
+            </div>
+          </article>
+
+          <article class="tile tile--edu glass reveal" style="--d: 120ms">
+            <h3>Education</h3>
+            <ul class="edu-list">
+              <li>
+                <span><b>B.Tech CSE (AI/ML)</b><small>VIT-AP University · 2024 – present</small></span>
+                <span class="score">9.21 CGPA</span>
+              </li>
+              <li>
+                <span><b>Senior Secondary (+2)</b><small>APBIE Board · 2022 – 2024</small></span>
+                <span class="score">98.5%</span>
+              </li>
+              <li>
+                <span><b>Secondary (X)</b><small>SSC Board · 2022</small></span>
+                <span class="score">97.34%</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tile tile--now glass reveal">
+            <h3>Right now</h3>
+            <ul class="now-list">
+              <li><b>Building agents</b>Multi-agent assistants with LangGraph, CrewAI and MCP on local Ollama models</li>
+              <li><b>Watching roads</b>Real-time computer vision for driver safety and adaptive surveillance</li>
+              <li><b>Going quantum</b>Variational and fundamental quantum algorithms with AQV &amp; WISER</li>
+              <li><b>Shipping for real users</b>Built a production frontend for a food-tech startup as a freelancer</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="wrap section" id="work" aria-labelledby="work-title">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section__title reveal" id="work-title">Things I've built.</h2>
+        <p class="section__lede reveal">
+          From LangGraph agents that ask before they act, to vision pipelines that run on a webcam. Every project below
+          has its code on GitHub.
+        </p>
+
+        <div class="filters glass" role="group" aria-label="Filter projects">
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="agentic">Agentic AI</button>
+          <button type="button" aria-pressed="false" data-filter="vision">Computer vision</button>
+          <button type="button" aria-pressed="false" data-filter="systems">Systems &amp; web</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+
+        <div class="projects">
+          <article class="project project--feature glass reveal" data-cat="agentic">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #3b82f6; --g2: #6d28d9"><svg aria-hidden="true"><use href="#g-agent" /></svg></span>
+              <span class="project__kind">Agentic AI · MCP</span>
+            </div>
+            <h3>DevPulse Nexus</h3>
+            <p>
+              A GitHub assistant you can ask in plain English. Live answers come from an MCP tool server, you approve
+              each tool call, and a LangGraph router hands questions to specialist agents.
+            </p>
+            <ul class="points">
+              <li>FastMCP server with 5 tools, a resource and a prompt, discovered at runtime</li>
+              <li>Human-approved tool execution with conversation memory</li>
+              <li>A2A-style agent card and registry for capability-based discovery</li>
+            </ul>
+            <div class="tags"><span class="chip">Python</span><span class="chip">MCP</span><span class="chip">LangGraph</span><span class="chip">Ollama / Groq</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/DevPulse_Nexus" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project project--feature glass reveal" data-cat="agentic" style="--d: 100ms">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #0ea5e9; --g2: #0f766e"><svg aria-hidden="true"><use href="#g-route" /></svg></span>
+              <span class="project__kind">Agentic AI · RAG</span>
+            </div>
+            <h3>AI SupportFlow Automation</h3>
+            <p>
+              A multi-agent helpdesk. It classifies each query, routes it to a department agent, answers from a company
+              knowledge base with RAG, and asks a human before refunds or escalations.
+            </p>
+            <ul class="points">
+              <li>LangGraph StateGraph with Sales, Technical, Billing and Account agents</li>
+              <li>ChromaDB retrieval (MMR) over policy and FAQ documents</li>
+              <li>QA supervisor pass and SQLite memory of past tickets</li>
+            </ul>
+            <div class="tags"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">ChromaDB</span><span class="chip">Qwen 2.5</span><span class="chip">SQLite</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/AI-Supportflow-Automation" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="vision">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #f97316; --g2: #be123c"><svg aria-hidden="true"><use href="#g-eye" /></svg></span>
+              <span class="project__kind">Computer vision · Team lead</span>
+            </div>
+            <h3>Driver Fatigue Detection</h3>
+            <p>
+              Real-time, non-intrusive drowsiness detection from a webcam. Eye and mouth aspect ratios are calibrated to
+              each driver to catch eye closure and yawns, with an optional hardware alert.
+            </p>
+            <div class="tags"><span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">pySerial</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/drowsiness_detection" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="vision" style="--d: 100ms">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #8b5cf6; --g2: #1e3a8a"><svg aria-hidden="true"><use href="#g-shield" /></svg></span>
+              <span class="project__kind">Research · Deep learning</span>
+            </div>
+            <h3>Adaptive Surveillance System</h3>
+            <p>
+              Video anomaly detection that adapts to scene drift without learning anomalies as normal. Unsure frames wait
+              in a buffer until a human confirms them.
+            </p>
+            <div class="tags"><span class="chip">PyTorch</span><span class="chip">Autoencoders</span><span class="chip">Human-in-the-loop</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/AdaptiveSurveillanceSystem" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="vision" style="--d: 200ms">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #eab308; --g2: #c2410c"><svg aria-hidden="true"><use href="#g-plate" /></svg></span>
+              <span class="project__kind">Computer vision · Research</span>
+            </div>
+            <h3>Number Plate Recognition</h3>
+            <p>
+              Reads number plates from traffic video: picks the sharpest frames, enhances them, detects plates with YOLO
+              and reads them with EasyOCR and Tesseract, logging results to CSV.
+            </p>
+            <div class="tags"><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">EasyOCR</span><span class="chip">Tesseract</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/ANPR" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="systems">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #10b981; --g2: #155e75"><svg aria-hidden="true"><use href="#g-chat" /></svg></span>
+              <span class="project__kind">Systems · Networking</span>
+            </div>
+            <h3>Multi-Client Chat Room</h3>
+            <p>
+              A multithreaded terminal chat room in pure Python: TCP sockets, a thread per client, SQLite history and
+              catch-up summaries for people who join late.
+            </p>
+            <div class="tags"><span class="chip">Sockets</span><span class="chip">Threading</span><span class="chip">SQLite</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/multi-client-chat-room" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="systems" style="--d: 100ms">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #ec4899; --g2: #9a3412"><svg aria-hidden="true"><use href="#g-web" /></svg></span>
+              <span class="project__kind">Freelance · Frontend</span>
+            </div>
+            <h3>Hirishi Cloud Kitchen</h3>
+            <p>
+              Responsive ordering website for a local food-tech startup, with state-based cart logic and smooth
+              transitions. Built with the client and live in production.
+            </p>
+            <div class="tags"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://hck.hirishi.com" target="_blank" rel="noopener">Live site <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project glass reveal" data-cat="systems" style="--d: 200ms">
+            <div class="project__top">
+              <span class="project__glyph" style="--g1: #f43f5e; --g2: #581c87"><svg aria-hidden="true"><use href="#g-puzzle" /></svg></span>
+              <span class="project__kind">Hackathon · Finalist</span>
+            </div>
+            <h3>Rage CAPTCHA</h3>
+            <p>
+              A deliberately maddening multi-level CAPTCHA for DUMB-A-THON 2.0: logic puzzles, buttons that run away, and
+              a "friction log" journal at the end. Reached the final round.
+            </p>
+            <div class="tags"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+            <div class="project__links">
+              <a class="link-arrow" href="https://github.com/datrisaladi/dumbathon-journal" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="lab" data-cat="agentic">
+          <h3 class="reveal">Agentic AI lab</h3>
+          <p class="reveal">Smaller builds where I learn one pattern at a time.</p>
+          <div class="lab-grid">
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/smart_college_assistant" target="_blank" rel="noopener">
+              <b>Smart College Assistant <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>Tool-calling agent for attendance, grades and fees, with Pydantic validators that fix small-model mistakes.</span>
+              <small>LangChain · Ollama · Pydantic</small>
+            </a>
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/langgraph-ollama-workflow" target="_blank" rel="noopener" style="--d: 80ms">
+              <b>LangGraph Ollama Workflows <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>A support router, a chatbot with SQLite memory, and a student evaluation pipeline.</span>
+              <small>LangGraph · SQLite · Qwen 2.5</small>
+            </a>
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/CrewAI_Multi_Agent" target="_blank" rel="noopener" style="--d: 160ms">
+              <b>CrewAI Multi-Agent <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>A travel researcher and a three-agent career-mentor crew that writes PDF reports.</span>
+              <small>CrewAI · Groq · Llama 3.1</small>
+            </a>
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/Groq-Weather-Agent" target="_blank" rel="noopener">
+              <b>Groq Weather Agent <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>A minimal tool-calling loop showing how an LLM decides when to call a function.</span>
+              <small>Groq · Function calling</small>
+            </a>
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/rag_chatbot_flowise" target="_blank" rel="noopener" style="--d: 80ms">
+              <b>RAG Chatbot (Flowise) <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>No-code document Q&amp;A with Gemini embeddings that says "not sure" when the answer isn't there.</span>
+              <small>Flowise · Gemini · Vector search</small>
+            </a>
+            <a class="lab-item glass reveal" href="https://github.com/datrisaladi/langchainmodel" target="_blank" rel="noopener" style="--d: 160ms">
+              <b>LangChain Model Lab <svg aria-hidden="true"><use href="#i-arrow" /></svg></b>
+              <span>Hands-on scripts for LCEL, structured output, ReAct tools and memory.</span>
+              <small>LangChain · Ollama</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="wrap section" id="skills" aria-labelledby="skills-title">
+        <p class="eyebrow">Skills</p>
+        <h2 class="section__title reveal" id="skills-title">The toolkit.</h2>
+        <div class="skills">
+          <div class="skill-group glass reveal">
+            <h3><span aria-hidden="true">{ }</span> Languages</h3>
+            <div class="tags"><span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span></div>
+          </div>
+          <div class="skill-group glass reveal" style="--d: 80ms">
+            <h3><span aria-hidden="true">✦</span> Agentic AI &amp; LLMs</h3>
+            <div class="tags"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">CrewAI</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Ollama</span><span class="chip">Groq</span><span class="chip">ChromaDB</span><span class="chip">Flowise</span></div>
+          </div>
+          <div class="skill-group glass reveal" style="--d: 160ms">
+            <h3><span aria-hidden="true">◉</span> ML &amp; computer vision</h3>
+            <div class="tags"><span class="chip">Supervised learning</span><span class="chip">Deep learning</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">YOLO</span><span class="chip">OCR</span><span class="chip">Feature extraction</span><span class="chip">Genetic algorithms</span></div>
+          </div>
+          <div class="skill-group glass reveal">
+            <h3><span aria-hidden="true">⌘</span> CS fundamentals</h3>
+            <div class="tags"><span class="chip">Data structures</span><span class="chip">Algorithms</span><span class="chip">OOP &amp; design</span><span class="chip">Concurrency</span><span class="chip">Networking</span><span class="chip">Distributed systems</span></div>
+          </div>
+          <div class="skill-group glass reveal" style="--d: 80ms">
+            <h3><span aria-hidden="true">▤</span> Web, data &amp; tools</h3>
+            <div class="tags"><span class="chip">React</span><span class="chip">HTML / CSS</span><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">Git</span><span class="chip">GitHub</span></div>
+          </div>
+          <div class="skill-group glass reveal" style="--d: 160ms">
+            <h3><span aria-hidden="true">⟨ψ⟩</span> Quantum</h3>
+            <div class="tags"><span class="chip">Quantum fundamentals</span><span class="chip">Variational algorithms</span><span class="chip">Qiskit</span><span class="chip">BQPhy optimisation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ JOURNEY ============ -->
+      <section class="wrap section" id="journey" aria-labelledby="journey-title">
+        <p class="eyebrow">Journey</p>
+        <h2 class="section__title reveal" id="journey-title">Milestones so far.</h2>
+        <div class="journey">
+          <div class="tile glass reveal">
+            <h3>Timeline</h3>
+            <ol class="timeline">
+              <li><time>2026</time><b>AQV Phase II</b><span>Selected in the top 3,000 of 63,000+ students</span></li>
+              <li><time>2026</time><b>DUMB-A-THON 2.0 finalist</b><span>Rage CAPTCHA, VIT-AP</span></li>
+              <li><time>2025 – present</time><b>Research: number plate recognition</b><span>Data pipeline, YOLO detection and OCR for traffic video</span></li>
+              <li><time>2024 – present</time><b>B.Tech CSE (AI/ML)</b><span>VIT-AP University · 9.21 CGPA</span></li>
+              <li><time>2022 – 2024</time><b>Senior Secondary</b><span>APBIE Board · 98.5%</span></li>
+              <li><time>2017</time><b>National Abacus Championship</b><span>Runner-up, at the age of 9</span></li>
+            </ol>
+          </div>
+
+          <div class="award-grid">
+            <div class="award award--wide glass reveal">
+              <span class="award__big">63,000+</span>
+              <div>
+                <small>2026</small>
+                <b>Amaravati Quantum Valley, Phase II</b>
+                <span>Selected among the top 3,000 students based on the Phase I qualifying exam.</span>
+              </div>
+            </div>
+            <div class="award glass reveal">
+              <small>2026 · AQV, Qubitech &amp; WISER</small>
+              <b>Quantum Algorithm Fundamentals &amp; Hands-on Training</b>
+              <span>Cleared the exam for the 6-week hands-on programme</span>
+            </div>
+            <div class="award glass reveal" style="--d: 80ms">
+              <small>2025 – 26 · WISER, AQV &amp; Govt. of AP</small>
+              <b>Quantum Fundamentals</b>
+              <span>4-week programme, equivalent to 1 academic credit</span>
+            </div>
+            <div class="award glass reveal">
+              <small>2026 · IBM Career Education</small>
+              <b>Building Agents with Agentic AI</b>
+              <span>Course completed with a passing grade</span>
+            </div>
+            <div class="award glass reveal" style="--d: 80ms">
+              <small>2026 · Coursera</small>
+              <b>AI for Business: Generation &amp; Prediction</b>
+              <span>Online course certificate</span>
+            </div>
+            <div class="award glass reveal">
+              <small>2026 · WISER Insider Program</small>
+              <b>BQPhy Optimization Solver</b>
+              <span>Certificate of completion</span>
+            </div>
+            <div class="award glass reveal" style="--d: 80ms">
+              <small>Leadership</small>
+              <b>Project Team Lead &amp; Event Volunteer</b>
+              <span>Led the Driver Fatigue Detection team; volunteered at an inter-department event, VIT-AP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="wrap section" id="contact" aria-labelledby="contact-title">
+        <div class="contact glass reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 class="section__title" id="contact-title">Let's build something.</h2>
+            <p class="section__lede" style="margin-bottom: 24px">
+              I'm open to internships, research collaborations and good conversations about AI/ML, agentic systems and
+              computer vision. LinkedIn or email is the quickest way to reach me.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="mailto:datrisaranyasaladi@gmail.com">
+                <svg aria-hidden="true"><use href="#i-mail" /></svg> Email me
+              </a>
+              <button class="btn btn--glass glass copy-btn" type="button" data-copy="datrisaranyasaladi@gmail.com">
+                <svg aria-hidden="true"><use href="#i-copy" /></svg> Copy email
+              </button>
+            </div>
+          </div>
+          <div class="contact__links">
+            <a class="contact__row" href="mailto:datrisaranyasaladi@gmail.com">
+              <span><small>Email</small><b>datrisaranyasaladi@gmail.com</b></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="contact__row" href="https://www.linkedin.com/in/datri/" target="_blank" rel="noopener">
+              <span><small>LinkedIn</small><b>linkedin.com/in/datri</b></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="contact__row" href="https://github.com/datrisaladi" target="_blank" rel="noopener">
+              <span><small>GitHub</small><b>github.com/datrisaladi</b></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="contact__row" href="resume/">
+              <span><small>Resume</small><b>View or download as PDF</b></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>© <span data-year>2026</span> Datri Saranya Saladi</span>
+      <span>Hand-built with HTML, CSS &amp; a little JavaScript · <a href="#top">Back to top</a></span>
+    </footer>
+
+    <div class="toast glass" role="status" aria-live="polite" data-toast></div>
+  </body>
+</html>

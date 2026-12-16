@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Datri Saranya Saladi</title>
+    <meta name="robots" content="noindex" />
+    <!-- Self-contained on purpose: GitHub Pages serves this file at any missing path. -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f7;
+        --text: #0b0d12;
+        --muted: #474d5b;
+        --glass: rgba(255, 255, 255, 0.6);
+        --line: rgba(255, 255, 255, 0.9);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06070b;
+          --text: #f3f5f9;
+          --muted: #b2b8c6;
+          --glass: rgba(30, 33, 44, 0.5);
+          --line: rgba(255, 255, 255, 0.2);
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(40vmax 40vmax at 15% 10%, rgba(80, 140, 255, 0.45), transparent 70%),
+          radial-gradient(40vmax 40vmax at 90% 80%, rgba(160, 110, 255, 0.4), transparent 70%),
+          var(--bg);
+      }
+      main {
+        max-width: 460px;
+        padding: 40px;
+        border-radius: 32px;
+        text-align: center;
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        box-shadow: inset 0 1px 0 var(--line), 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 4rem;
+        letter-spacing: -0.05em;
+      }
+      p {
+        margin: 0 0 24px;
+        color: var(--muted);
+      }
+      a {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: var(--text);
+        color: var(--bg);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2.5px solid #0a5fe8;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404</h1>
+      <p>This page doesn't exist. It may have moved during the redesign.</p>
+      <a href="/">Back to datri.dev</a>
+    </main>
+  </body>
+</html>
