@@ -1,7 +1,7 @@
 # Puts your latest resume PDF at the site root as resume.pdf,
 # so it is served at <your-domain>/resume.pdf.
 #
-#   Use the newest PDF in ..\my_resume :   .\tools\update-resume.ps1
+#   Use the newest PDF in 04_Career\my_resume :   .\tools\update-resume.ps1
 #   Use a specific file:                   .\tools\update-resume.ps1 -Path "C:\path\to\My Resume.pdf"
 #
 # "Newest" means the date the PDF itself was made (written inside the file by
@@ -11,7 +11,7 @@
 
 param(
   [string]$Path,
-  [string]$Folder = (Join-Path $PSScriptRoot "..\..\my_resume")
+  [string]$Folder = (Join-Path $PSScriptRoot "..\..\..\04_Career\my_resume")
 )
 
 $ErrorActionPreference = "Stop"
