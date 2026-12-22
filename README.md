@@ -6,8 +6,9 @@ little colour fringing, plus rim light and a glow that follows the pointer.
 
 - **Home** (`index.html`): illustrated banner with a draggable glass lens, intro, experience (click to expand), a
   sideways project carousel, an agentic-AI lab list, education and milestones, toolbox, and a footer with a live clock.
-- **Resume** (`resume/index.html`, served at `/resume/`): a clean, printable resume with **Print**, **Copy link** and
-  **Download PDF** buttons.
+- **Resume** (`resume/index.html`, served at `/resume/`): shows my original resume PDF (`resume.pdf`) inside the page,
+  with **Open**, **Copy link** and **Download PDF** buttons. On phones, where browsers can't show a PDF inside a page,
+  it shows a button that opens the PDF instead.
 - **Shareable PDF** (`resume.pdf`, served at `/resume.pdf`): my original resume, copied as-is. The link to send people is
   `<your-domain>/resume.pdf` (for example `https://datri.dev/resume.pdf`); all links to it are relative, so it works on
   any domain. To put in a newer resume, run `.\tools\update-resume.ps1`: it copies the newest PDF from `..\my_resume`
@@ -42,17 +43,15 @@ datri-portfolio-v2/
 ├── index.html                     # home page
 ├── resume.pdf                     # original resume, shared as datri.dev/resume.pdf
 ├── resume/
-│   ├── index.html                 # /resume/ page
-│   └── Datri_Saranya_Saladi_Resume.pdf   # print of the web page, made by tools/build-resume-pdf.ps1
+│   └── index.html                 # /resume/ page: shows resume.pdf
 ├── assets/
 │   ├── css/base.css               # colours, glass material, buttons, accessibility rules
 │   ├── css/site.css               # home page layout and the banner scene
-│   ├── css/resume.css             # resume layout + print (A4) styles
+│   ├── css/resume.css             # resume page: toolbar and PDF frame
 │   ├── js/liquid.js               # liquid-glass refraction filters
 │   ├── js/main.js                 # theme, reveal, dock, lens, carousel, clock, copy email
-│   ├── js/resume.js               # print button
+│   ├── js/resume.js               # "Copy link" button
 │   └── img/favicon.svg
-├── tools/build-resume-pdf.ps1     # rebuilds the resume PDF with Edge/Chrome
 ├── tools/update-resume.ps1        # copies your latest resume PDF to resume.pdf
 ├── 404.html
 ├── robots.txt
@@ -71,13 +70,10 @@ python -m http.server 5180
 
 Then open <http://localhost:5180> and <http://localhost:5180/resume/>.
 
-## Update the resume PDF
+## Update the resume
 
-After editing `resume/index.html`, rebuild the PDF so the download matches the page:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\build-resume-pdf.ps1
-```
+Both `/resume/` and `/resume.pdf` show the same file, `resume.pdf`. To put in a newer resume, replace that file
+(or run `.\tools\update-resume.ps1 -Path "C:\path\to\resume.pdf"`), then commit and push.
 
 ## Deploy to Vercel
 
@@ -107,4 +103,4 @@ The only exception is `404.html`, whose "Back" link points at `/`.
 ## Content sources
 
 Text comes from my resume, my GitHub profile README and each project's README. To change a number (for example the
-CGPA), search for it in `index.html` and `resume/index.html`.
+CGPA), search for it in `index.html`; the resume itself is the PDF.

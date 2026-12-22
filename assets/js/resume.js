@@ -1,4 +1,4 @@
-/* Resume page: print button, and "Copy link" for the shareable PDF.
+/* Resume page: "Copy link" for the shareable PDF.
    The PDF at the site root (/resume.pdf) is the original resume, copied as-is,
    so the link to share is simply <your-domain>/resume.pdf.
    tools/update-resume.ps1 swaps in a newer one. */
@@ -24,10 +24,6 @@
   }
 
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-print]")) {
-      window.print();
-      return;
-    }
     var btn = e.target.closest("[data-copy-link]");
     if (!btn) return;
     var url = new URL(btn.getAttribute("data-copy-link"), location.href).href;
