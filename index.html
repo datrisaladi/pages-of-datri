@@ -66,6 +66,7 @@
       <symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z" /><path d="m9 12 2 2 4-4" /></symbol>
       <symbol id="g-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round" /></symbol>
       <symbol id="g-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" stroke-linecap="round" /></symbol>
+      <symbol id="g-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18M7 15h4" stroke-linecap="round" /></symbol>
       <symbol id="g-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3H5v-3a2 2 0 1 0 0-4z" /></symbol>
     </svg>
 
@@ -230,6 +231,19 @@
         </div>
 
         <div class="rail" tabindex="0" role="region" aria-label="Projects, scroll sideways" data-rail>
+          <article class="card">
+            <div class="card__cover" style="--g1: #2563eb; --g2: #0f766e; --g3: #bae6fd">
+              <span class="card__glyph glass" data-liquid><svg aria-hidden="true"><use href="#g-pay" /></svg></span>
+            </div>
+            <div class="card__body">
+              <p class="card__kind">Machine learning · Graph AI</p>
+              <h3>PayShield Graph</h3>
+              <p>Payment fraud detection that explains itself. A graph model spots linked sellers through shared devices and IPs, and a policy engine approves, verifies, holds or blocks each payment with a reason.</p>
+              <div class="tags"><span class="chip">PyTorch</span><span class="chip">GraphSAGE</span><span class="chip">FastAPI</span></div>
+              <a class="link-arrow" href="https://github.com/datrisaladi/payshield-graph" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+
           <article class="card">
             <div class="card__cover" style="--g1: #4f7cff; --g2: #8b5cf6; --g3: #c4b5fd">
               <span class="card__glyph glass" data-liquid><svg aria-hidden="true"><use href="#g-agent" /></svg></span>
